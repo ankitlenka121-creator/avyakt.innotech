@@ -1,0 +1,48 @@
+:root {
+  --cream: #f3efe6;
+  --cream-deep: #e8e1d3;
+  --ink: #0e0f11;
+  --ink-soft: #1d1f24;
+  --charcoal: #2a2d34;
+  --orange: #ff5e00;
+  --orange-hover: #e25200;
+  --border-dark: rgba(14, 15, 17, 0.16);
+  --border-light: rgba(255, 255, 255, 0.14);
+  --font-display: 'Orbitron', sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
