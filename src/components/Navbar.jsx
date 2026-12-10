@@ -2,7 +2,7 @@ import { useState } from 'react';
 import BrandLogo from './BrandLogo';
 import { NAV_LINKS } from '../data/clubData';
 
-function Navbar({ activeSection, onOpenJoin }) {
+function Navbar({ activeSection, onOpenJoin, canInstall, onInstall }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -23,10 +23,27 @@ function Navbar({ activeSection, onOpenJoin }) {
               {link.label}
             </a>
           ))}
+          {canInstall && (
+            <button
+              type="button"
+              className="navbar__install-mobile"
+              onClick={() => {
+                setMenuOpen(false);
+                onInstall();
+              }}
+            >
+              Install App ↓
+            </button>
+          )}
         </nav>
 
         <div className="navbar__actions">
           <div className="navbar__diagonal-accent" aria-hidden="true" />
+          {canInstall && (
+            <button type="button" className="navbar__install-btn" onClick={onInstall}>
+              Install App
+            </button>
+          )}
           <button type="button" className="navbar__cta" onClick={onOpenJoin}>
             Join the Club <span aria-hidden="true">→</span>
           </button>

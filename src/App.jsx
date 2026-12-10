@@ -6,6 +6,7 @@ import Domains from './components/Domains';
 import AboutAndEvents from './components/AboutAndEvents';
 import MomentsAndContact from './components/MomentsAndContact';
 import Footer from './components/Footer';
+import MobileBottomNav from './components/MobileBottomNav';
 import {
   AboutModal,
   DomainModal,
@@ -22,6 +23,29 @@ function App() {
   const [eventsOpen, setEventsOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [selectedDomain, setSelectedDomain] = useState(null);
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  useEffect(() => {
+    const handleBeforeInstall = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const handleInstalled = () => setInstallPrompt(null);
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('appinstalled', handleInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('appinstalled', handleInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    setInstallPrompt(null);
+  };
 
   useEffect(() => {
     const sections = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(Boolean);
@@ -45,7 +69,12 @@ function App() {
 
   return (
     <div className="page-shell">
-      <Navbar activeSection={activeSection} onOpenJoin={() => setJoinOpen(true)} />
+      <Navbar
+        activeSection={activeSection}
+        onOpenJoin={() => setJoinOpen(true)}
+        canInstall={Boolean(installPrompt)}
+        onInstall={handleInstallApp}
+      />
 
       <main>
         <Hero onOpenIntro={() => setIntroOpen(true)} />
@@ -58,6 +87,8 @@ function App() {
       </main>
 
       <Footer />
+
+      <MobileBottomNav activeSection={activeSection} onOpenJoin={() => setJoinOpen(true)} />
 
       {joinOpen && (
         <JoinModal domains={TECHNICAL_DOMAINS} onClose={() => setJoinOpen(false)} />

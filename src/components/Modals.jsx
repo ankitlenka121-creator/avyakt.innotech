@@ -13,6 +13,7 @@ function ModalBackdrop({ onClose, title, eyebrow, children }) {
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-panel__grab" aria-hidden="true" />
         <div className="modal-panel__header">
           <div>
             <span className="modal-panel__eyebrow">{eyebrow}</span>
